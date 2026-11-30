@@ -186,7 +186,7 @@ function drawStructure(ctx, s, time) {
   }
 }
 
-function drawWolf(ctx, w, time) {
+function drawWolf(ctx, w, time, px) {
   const bob = Math.sin(time * 8 + w.x * 0.05) * 2;
   ctx.fillStyle = 'rgba(0,0,0,0.3)';
   ctx.beginPath();
@@ -202,7 +202,7 @@ function drawWolf(ctx, w, time) {
   ctx.beginPath();
   ctx.ellipse(w.x, w.y + bob, 24, 12, 0, 0, Math.PI * 2);
   ctx.stroke();
-  const dir = Math.sign(w.x - 640) || 1;
+  const dir = Math.sign(px - w.x) || 1;
   ctx.beginPath();
   ctx.arc(w.x + dir * 22, w.y - 6 + bob, 9, 0, Math.PI * 2);
   ctx.fill();
@@ -346,7 +346,7 @@ export function draw(ctx, game, cam) {
   for (const r of w.rocks) if (r.hits > 0) drawables.push({ y: r.y, f: () => drawRock(ctx, r) });
   for (const b of w.bushes) drawables.push({ y: b.y, f: () => drawBush(ctx, b, time) });
   for (const s of w.structures) drawables.push({ y: s.y, f: () => drawStructure(ctx, s, time) });
-  for (const wolf of game.wolves) drawables.push({ y: wolf.y, f: () => drawWolf(ctx, wolf, time) });
+  for (const wolf of game.wolves) drawables.push({ y: wolf.y, f: () => drawWolf(ctx, wolf, time, game.player.x) });
   drawables.push({ y: game.player.y, f: () => drawPlayer(ctx, game, time) });
   drawables.sort((a, b) => a.y - b.y);
   for (const d of drawables) d.f();
